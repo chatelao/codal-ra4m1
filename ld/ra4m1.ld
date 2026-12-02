@@ -8,6 +8,7 @@ MEMORY
 
 __StackTop = ORIGIN(RAM) + LENGTH(RAM);
 PROVIDE(__stack = __StackTop);
+PROVIDE(_estack = __StackTop);
 
 ENTRY(Reset_Handler)
 

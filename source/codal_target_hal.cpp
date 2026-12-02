@@ -7,6 +7,13 @@ extern "C" {
 
 static volatile uint32_t irq_nesting = 0;
 extern uint32_t __StackTop;
+extern uint32_t __end__;
+
+} // extern "C"
+
+PROCESSOR_WORD_TYPE codal_heap_start = (PROCESSOR_WORD_TYPE)&__end__;
+
+extern "C" {
 
 struct RA4M1_TCB {
     uint32_t regs[13];
@@ -19,7 +26,7 @@ void SystemInit(void) {
     /* Vector table already set in Reset_Handler */
 }
 
-void cpu_clock_init(void) {
+void ra4m1_clock_init(void) {
     /* Unlock clock & system control registers */
     R_PRCR = 0xA503U;
 
