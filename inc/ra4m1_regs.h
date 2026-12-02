@@ -50,6 +50,7 @@ typedef struct {
 #define NVIC_BASE  (0xE000E100UL)
 #define SCB        ((SCB_Type *)SCB_BASE)
 #define NVIC       ((NVIC_Type *)NVIC_BASE)
+#define SCB_ICSR_VECTACTIVE_Msk (0x1FFUL)
 
 static inline void NVIC_EnableIRQ(int32_t IRQn) {
     if (IRQn >= 0) {
