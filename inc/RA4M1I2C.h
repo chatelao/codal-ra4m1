@@ -28,6 +28,8 @@ protected:
     virtual int read(AcknowledgeType ack = ACK) override;
 
 public:
+    using I2C::read;
+    using I2C::write;
     RA4M1I2C(Pin &sda, Pin &scl);
     virtual int setFrequency(uint32_t frequency) override;
     virtual int redirect(Pin &sda, Pin &scl) override;
