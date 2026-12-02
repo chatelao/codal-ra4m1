@@ -77,7 +77,7 @@ void target_reset() {
 uint64_t target_get_serial() {
     /* RA4M1 128-bit Unique ID at 0x0100A150 */
     const volatile uint32_t *uid = (const volatile uint32_t *)0x0100A150UL;
-    return ((uint64_t)uid[0] << 32) | uid[1] ^ ((uint64_t)uid[2] << 16) ^ uid[3];
+    return ((uint64_t)uid[0] << 32) | (uid[1] ^ ((uint64_t)uid[2] << 16) ^ uid[3]);
 }
 
 void target_wait_for_event() {
