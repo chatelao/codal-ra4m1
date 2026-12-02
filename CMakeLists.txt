@@ -1,0 +1,25 @@
+cmake_minimum_required(VERSION 3.10)
+project(codal-ra4m1 C CXX ASM)
+
+include("${CODAL_UTILS_LOCATION}")
+
+RECURSIVE_FIND_DIR(TOP_LEVEL_INCLUDE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/inc" "*.h")
+RECURSIVE_FIND_FILE(TOP_LEVEL_SOURCE_FILES "${CMAKE_CURRENT_SOURCE_DIR}/source" "*.c??")
+RECURSIVE_FIND_FILE(TOP_LEVEL_C_SOURCE_FILES "${CMAKE_CURRENT_SOURCE_DIR}/source" "*.c")
+RECURSIVE_FIND_FILE(TOP_LEVEL_ASM_FILES "${CMAKE_CURRENT_SOURCE_DIR}/source" "*.S")
+
+set(RA4M1_LINKER_SCRIPT "${CMAKE_CURRENT_SOURCE_DIR}/ld/ra4m1.ld")
+set(CMAKE_LINKER_FLAGS "${CMAKE_LINKER_FLAGS} -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -T${RA4M1_LINKER_SCRIPT}" PARENT_SCOPE)
+set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -mcpu=cortex-m4 -mthumb -mfloat-abi=soft -T${RA4M1_LINKER_SCRIPT} -Wl,--gc-sections" PARENT_SCOPE)
+set(CMAKE_SYSTEM_PROCESSOR "armv7e-m" PARENT_SCOPE)
+
+include_directories(${INCLUDE_DIRS} ${TOP_LEVEL_INCLUDE_DIRS})
+
+add_library(codal-ra4m1
+    ${TOP_LEVEL_SOURCE_FILES}
+    ${TOP_LEVEL_C_SOURCE_FILES}
+    ${TOP_LEVEL_ASM_FILES}
+)
+
+target_link_libraries(codal-ra4m1 codal-core)
+target_include_directories(codal-ra4m1 PUBLIC ${TOP_LEVEL_INCLUDE_DIRS})
