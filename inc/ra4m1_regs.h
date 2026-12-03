@@ -226,4 +226,39 @@ typedef struct {
 #define R_SPI0          ((R_SPI_Type *)0x40072000UL)
 #define R_SPI1          ((R_SPI_Type *)0x40072100UL)
 
+/* ---- Operational Amplifier (OPAMP, 0x40086000) ---- */
+typedef struct {
+    uint8_t RESERVED0[8];
+    __IO uint8_t AMPMC;     /* +0x08: Mode Control (bit 7 AMPSP: 0=LowPower, 1=HighSpeed) */
+    __IO uint8_t AMPTRS;    /* +0x09: Trigger Select */
+    __IO uint8_t AMPC;      /* +0x0A: Control (bit 0 AMPE0..bit 3 AMPE3) */
+    __I  uint8_t AMPMON;    /* +0x0B: Monitor (bit 0 AMPMON0..bit 3 AMPMON3) */
+} R_OPAMP_Type;
+
+#define R_OPAMP         ((R_OPAMP_Type *)0x40086000UL)
+
+/* ---- Low-Power Analog Comparator (ACMPLP, 0x40085E00) ---- */
+typedef struct {
+    __IO uint8_t COMPMDR;   /* +0x00: Mode (C0ENB, C0WDE, C0MON, C1ENB, C1WDE, C1MON) */
+    __IO uint8_t COMPFIR;   /* +0x01: Filter Control */
+    __IO uint8_t COMPOCR;   /* +0x02: Output Control */
+    uint8_t RESERVED0;
+    __IO uint8_t COMPSEL0;  /* +0x04: Input Select */
+    __IO uint8_t COMPSEL1;  /* +0x05: Reference Voltage Select */
+} R_ACMPLP_Type;
+
+#define R_ACMPLP        ((R_ACMPLP_Type *)0x40085E00UL)
+
+/* ---- 12-bit D/A Converter (DAC12, 0x4005E000) ---- */
+typedef struct {
+    __IO uint16_t DADR0;    /* +0x00: Data Register 0 */
+    uint16_t RESERVED0;
+    __IO uint8_t  DACR;     /* +0x04: Control Register (bit 6 DAOE0) */
+    __IO uint8_t  DADPR;    /* +0x05: Data Format Select */
+    __IO uint8_t  DAADSCR;  /* +0x06: A/D Sync Control */
+    __IO uint8_t  DAVREFCR; /* +0x07: VREF Control */
+} R_DAC_Type;
+
+#define R_DAC           ((R_DAC_Type *)0x4005E000UL)
+
 #endif
